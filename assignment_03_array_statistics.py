@@ -39,3 +39,66 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def calc_sum(numbers: list[float]) -> float:
+	total = 0
+	for x in numbers:
+		total += x
+	return total
+
+
+def calc_average(numbers: list[float]) -> float:
+	if not numbers:
+		return 0.0
+	return calc_sum(numbers) / len(numbers)
+
+
+def calc_max(numbers: list[float]) -> float:
+	if not numbers:
+		raise ValueError("Empty list")
+	maximum = numbers[0]
+	for x in numbers[1:]:
+		if x > maximum:
+			maximum = x
+	return maximum
+
+
+def calc_min(numbers: list[float]) -> float:
+	if not numbers:
+		raise ValueError("Empty list")
+	minimum = numbers[0]
+	for x in numbers[1:]:
+		if x < minimum:
+			minimum = x
+	return minimum
+
+
+def main() -> None:
+	try:
+		n = int(input("How many numbers? "))
+	except ValueError:
+		print("Error: Please enter a positive integer for the count.")
+		return
+	if n <= 0:
+		print("Error: Number of elements must be positive.")
+		return
+	numbers: list[float] = []
+	for i in range(1, n + 1):
+		try:
+			value = float(input(f"Enter number {i}: "))
+		except ValueError:
+			print("Error: Please enter a numeric value.")
+			return
+		numbers.append(value)
+
+	print("\nResults:")
+	print(f"Sum:     {calc_sum(numbers)}")
+	print(f"Average: {calc_average(numbers)}")
+	print(f"Maximum: {calc_max(numbers)}")
+	print(f"Minimum: {calc_min(numbers)}")
+
+
+if __name__ == "__main__":
+	main()
+
+

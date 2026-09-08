@@ -60,3 +60,112 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def transpose(matrix: list[list[float]]) -> list[list[float]]:
+	if not matrix:
+		return []
+	rows = len(matrix)
+	cols = len(matrix[0])
+	result = [[0 for _ in range(rows)] for _ in range(cols)]
+	for i in range(rows):
+		for j in range(cols):
+			result[j][i] = matrix[i][j]
+	return result
+
+
+def add_matrices(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:
+	rows = len(a)
+	cols = len(a[0])
+	result = [[0 for _ in range(cols)] for _ in range(rows)]
+	for i in range(rows):
+		for j in range(cols):
+			result[i][j] = a[i][j] + b[i][j]
+	return result
+
+
+def multiply_matrices(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:
+	m = len(a)
+	n = len(a[0])
+	p = len(b[0])
+	result = [[0 for _ in range(p)] for _ in range(m)]
+	for i in range(m):
+		for j in range(p):
+			s = 0
+			for k in range(n):
+				s += a[i][k] * b[k][j]
+			result[i][j] = s
+	return result
+
+
+def read_matrix(rows: int, cols: int) -> list[list[float]]:
+	mat: list[list[float]] = []
+	for i in range(1, rows + 1):
+		while True:
+			try:
+				row = input(f"Enter row {i}: ").strip().split()
+				if len(row) != cols:
+					print(f"Please enter exactly {cols} values.")
+					continue
+				mat.append([float(x) for x in row])
+				break
+			except ValueError:
+				print("Invalid input — enter numeric values separated by spaces.")
+	return mat
+
+
+def print_matrix(matrix: list[list[float]]) -> None:
+	for row in matrix:
+		print(" ".join(str(int(x)) if x.is_integer() else str(x) for x in row))
+
+
+def main() -> None:
+	print("Matrix Operations:\n1) Transpose  2) Add  3) Multiply")
+	choice = input("Choose operation (1-3): ").strip()
+	if choice == "1":
+		try:
+			r = int(input("Enter number of rows: "))
+			c = int(input("Enter number of columns: "))
+		except ValueError:
+			print("Invalid dimensions.")
+			return
+		a = read_matrix(r, c)
+		t = transpose(a)
+		print("Transposed Matrix:")
+		print_matrix(t)
+	elif choice == "2":
+		try:
+			r = int(input("Enter number of rows: "))
+			c = int(input("Enter number of columns: "))
+		except ValueError:
+			print("Invalid dimensions.")
+			return
+		print("Matrix A:")
+		a = read_matrix(r, c)
+		print("Matrix B:")
+		b = read_matrix(r, c)
+		s = add_matrices(a, b)
+		print("Sum:")
+		print_matrix(s)
+	elif choice == "3":
+		try:
+			m = int(input("Enter rows of A: "))
+			n = int(input("Enter columns of A / rows of B: "))
+			p = int(input("Enter columns of B: "))
+		except ValueError:
+			print("Invalid dimensions.")
+			return
+		print("Matrix A:")
+		a = read_matrix(m, n)
+		print("Matrix B:")
+		b = read_matrix(n, p)
+		prod = multiply_matrices(a, b)
+		print("Product A x B:")
+		print_matrix(prod)
+	else:
+		print("Invalid choice.")
+
+
+if __name__ == "__main__":
+	main()
+
+

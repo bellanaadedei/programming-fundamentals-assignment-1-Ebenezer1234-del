@@ -34,4 +34,36 @@
 # =============================================================================
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
+import math
+
+
+def is_prime(n: int) -> bool:
+	if n < 2:
+		return False
+	if n == 2:
+		return True
+	if n % 2 == 0:
+		return False
+	limit = int(math.isqrt(n))
+	for i in range(3, limit + 1, 2):
+		if n % i == 0:
+			return False
+	return True
+
+
+def main() -> None:
+	try:
+		value = int(input("Enter a number: "))
+	except ValueError:
+		print("Error: Please enter a valid integer.")
+		return
+	if is_prime(value):
+		print(f"{value} is a prime number.")
+	else:
+		print(f"{value} is NOT a prime number.")
+
+
+if __name__ == "__main__":
+	main()
+
 

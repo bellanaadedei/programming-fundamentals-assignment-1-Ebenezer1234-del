@@ -55,3 +55,44 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def print_table_for(number: int) -> None:
+	print(f"Multiplication Table for {number}:")
+	for i in range(1, 13):
+		print(f"{number}  x  {i}  =  {number * i}")
+
+
+def tables_1_to_n(n: int) -> None:
+	for num in range(1, n + 1):
+		print_table_for(num)
+		if num != n:
+			print("---------------------------")
+
+
+def main() -> None:
+	# Part A
+	try:
+		num = int(input("Enter a number: "))
+	except ValueError:
+		print("Error: Please enter an integer.")
+		return
+	print_table_for(num)
+
+	# Part B (optional)
+	ans = input("\nDo you want tables from 1 to N? (y/N): ").strip().lower()
+	if ans == "y":
+		try:
+			n = int(input("Enter N: "))
+		except ValueError:
+			print("Error: Please enter an integer.")
+			return
+		if n <= 0:
+			print("Error: N must be positive.")
+			return
+		tables_1_to_n(n)
+
+
+if __name__ == "__main__":
+	main()
+
+

@@ -68,3 +68,91 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def add(a: float, b: float) -> float:
+	return a + b
+
+
+def subtract(a: float, b: float) -> float:
+	return a - b
+
+
+def multiply(a: float, b: float) -> float:
+	return a * b
+
+
+def divide(a: float, b: float) -> float | None:
+	if b == 0:
+		return None
+	return round(a / b, 2)
+
+
+def modulus(a: float, b: float) -> float | None:
+	if b == 0:
+		return None
+	return a % b
+
+
+def exponent(a: float, b: float) -> float:
+	return a ** b
+
+
+def get_number(prompt: str) -> float | None:
+	try:
+		return float(input(prompt))
+	except ValueError:
+		print("Invalid number.")
+		return None
+
+
+def main() -> None:
+	while True:
+		print("\n=============================")
+		print("     SIMPLE CALCULATOR")
+		print("=============================")
+		print("1. Addition")
+		print("2. Subtraction")
+		print("3. Multiplication")
+		print("4. Division")
+		print("5. Modulus")
+		print("6. Exponentiation")
+		print("7. Quit")
+		choice = input("Select an operation (1-7): ").strip()
+		if choice == "7":
+			print("Goodbye!")
+			break
+		if choice not in {"1","2","3","4","5","6"}:
+			print("Invalid choice.")
+			continue
+		a = get_number("Enter first number : ")
+		if a is None:
+			continue
+		b = get_number("Enter second number: ")
+		if b is None:
+			continue
+		if choice == "1":
+			print(f"Result: {a} + {b} = {add(a,b)}")
+		elif choice == "2":
+			print(f"Result: {a} - {b} = {subtract(a,b)}")
+		elif choice == "3":
+			print(f"Result: {a} * {b} = {multiply(a,b)}")
+		elif choice == "4":
+			res = divide(a,b)
+			if res is None:
+				print("Error: Cannot divide by zero.")
+			else:
+				print(f"Result: {a} / {b} = {res}")
+		elif choice == "5":
+			res = modulus(a,b)
+			if res is None:
+				print("Error: Cannot modulo by zero.")
+			else:
+				print(f"Result: {a} % {b} = {res}")
+		elif choice == "6":
+			print(f"Result: {a} ** {b} = {exponent(a,b)}")
+
+
+if __name__ == "__main__":
+	main()
+
+

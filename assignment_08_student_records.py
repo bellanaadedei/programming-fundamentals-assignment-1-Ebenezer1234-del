@@ -90,3 +90,87 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def add_student(records: list[dict]) -> None:
+	name = input("Student name: ").strip()
+	try:
+		sid = int(input("Student ID: "))
+	except ValueError:
+		print("Invalid ID. Use numeric ID.")
+		return
+	try:
+		k = int(input("How many scores? "))
+	except ValueError:
+		print("Invalid number of scores.")
+		return
+	scores: list[float] = []
+	for i in range(1, k + 1):
+		try:
+			s = float(input(f"Enter score {i}: "))
+		except ValueError:
+			print("Invalid score.")
+			return
+		scores.append(s)
+	records.append({"name": name, "id": sid, "scores": scores})
+	print(f'Student "{name}" added successfully.')
+
+
+def display_all(records: list[dict]) -> None:
+	if not records:
+		print("No students added yet.")
+		return
+	print("--------------------------------------------------")
+	print("Name           ID          Scores         Average")
+	print("--------------------------------------------------")
+	for rec in records:
+		scores_str = ", ".join(str(int(s)) if float(s).is_integer() else str(s) for s in rec["scores"])
+		avg = sum(rec["scores"]) / len(rec["scores"]) if rec["scores"] else 0
+		print(f"{rec['name']:<15} {rec['id']:<10} {scores_str:<15} {avg:.2f}")
+	print("--------------------------------------------------")
+
+
+def calculate_average(records: list[dict]) -> None:
+	try:
+		sid = int(input("Enter student ID: "))
+	except ValueError:
+		print("Invalid ID.")
+		return
+	for rec in records:
+		if rec["id"] == sid:
+			if not rec["scores"]:
+				print(f"{rec['name']} has no scores.")
+				return
+			avg = sum(rec["scores"]) / len(rec["scores"]) 
+			print(f"{rec['name']}'s average score: {avg:.2f}")
+			return
+	print("Error: Student ID not found.")
+
+
+def main() -> None:
+	records: list[dict] = []
+	while True:
+		print("\n===============================")
+		print("   STUDENT RECORD SYSTEM MENU")
+		print("===============================")
+		print("1. Add student")
+		print("2. Display all students")
+		print("3. Calculate average score")
+		print("4. Quit")
+		choice = input("Enter your choice (1-4): ").strip()
+		if choice == "1":
+			add_student(records)
+		elif choice == "2":
+			display_all(records)
+		elif choice == "3":
+			calculate_average(records)
+		elif choice == "4":
+			print("Goodbye!")
+			break
+		else:
+			print("Invalid choice. Please select 1-4.")
+
+
+if __name__ == "__main__":
+	main()
+
+
